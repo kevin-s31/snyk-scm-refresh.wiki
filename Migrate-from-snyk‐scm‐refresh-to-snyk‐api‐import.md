@@ -14,13 +14,13 @@ Use Snyk-API-Import tool's `import` command following the [Kicking off an Import
 Alternatively, use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that do not already exist in Snyk will be imported into Snyk using this `sync` command. 
 
 ## Removing Projects for manifests that no longer exist
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that no longer exist will be **deactivated** in Snyk (Not **deleted**). This will ensure that the historical data for that manifest file in Snyk will not be deleted from Snyk. 
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that no longer exist will be **deactivated** in Snyk (Not **deleted**). Deactivation will ensure that the historical data for that manifest file in Snyk will remain in Snyk, whereas a Deletion will lead to permanent data loss for the deleted manifest file(s). 
 
 ## Update projects when a repo has been renamed
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If a file in a repo moved, was re-named, repo was re-named. These will be broken projects in Snyk and therefore deactivated by sync command e.g. `src/package.json` > `src/lib/package.json`
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If an imported repo was re-named, any manifest files previously imported will become broken projects in Snyk and therefore deactivated by sync command. However, the sync command will also properly re-import the repo with the appropriate repo name change along with a reimport of the files to properly follow the new repo name. 
 
 ## Detect and update default branch change (not renaming)
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If a branch is renamed 
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If a branch is renamed any manifest files previously imported will become broken projects in Snyk and therefore deactivated by sync command. However, the sync command will also properly re-import the repo with the appropriate branch name change along with a reimport of the files to properly follow the new branch name.
 
 ## Enable Snyk Code analysis for repos
 
