@@ -7,17 +7,30 @@ snyk-scm-refresh was written in `Python` whereas snyk-api-import is written in `
 snyk-scm-refresh was ran using either `Python` or a standalone executable whereas snyk-api-import can be run using `npm or yarn` or a standalone executable. Please refer to [Snyk's Public Documentation](https://docs.snyk.io/snyk-api-info/other-tools/tool-snyk-api-import#installation) for more information. 
 
 # Migration
-## Detecting and Importing New Manifests
-Use Snyk-API-Import tool's `import` command following the [Kicking off an Import Section](https://github.com/snyk-tech-services/snyk-api-import#table-of-contents). The recommendation is to run this tool on a cronjob or on an event trigger to kick off the re-importing of repos into Snyk, which will detect and import the new manifests. 
 
+## Detecting and Importing New Manifests
+Use Snyk-API-Import tool's `import` command following the [Kicking off an Import Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/import.md). The recommendation is to run this tool on a cronjob or on an event trigger to kick off the re-importing of repos into Snyk, which will detect and import the new manifests. 
+
+Alternatively, use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that do not already exist in Snyk will be imported into Snyk using this `sync` command. 
 
 ## Removing Projects for manifests that no longer exist
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md)
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that no longer exist will be **deactivated** in Snyk (Not **deleted**). This will ensure that the historical data for that manifest file in Snyk will not be deleted from Snyk. 
 
 ## Update projects when a repo has been renamed
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If a file in a repo moved, was re-named, repo was re-named. These will be broken projects in Snyk and therefore deactivated by sync command e.g. `src/package.json` > `src/lib/package.json`
 
 ## Detect and update default branch change (not renaming)
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If a branch is renamed 
 
 ## Enable Snyk Code analysis for repos
 
+
 ## Detect deleted repos and log for review
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). The `sync` command will generate the following:
+
+`<snyk_public_org_id>.failed-to-sync-target.log` will contain error information when an entire target (Github repo) could not be processed, this can be because the provided token does not have access to this repo, it is archived or deleted etc.
+
+`<snyk_public_org_id>.updated-projects.log` will contain project specific information on what kind of update was performed on the project:
+* `branch` Snyk project default branch was updated
+* `deactivate` Snyk project was deactivated
+* `import` Snyk project was created from detected supported file
