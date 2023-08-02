@@ -28,8 +28,8 @@ Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting cha
 ### Expected Result
 The result will be the deactivation of the projects created during initial import, but a re-import job will trigger, resulting in displaying the projects within the renamed default branch. 
 
-## Detect archived repositories
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If an imported repo is deactivated, the `sync` command will deactivate the projects within Snyk. 
+## Detect whether a monitored repo has been archived
+Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). If an monitored repo is deactivated, the `sync` command will deactivate the projects within Snyk. 
 
 ### Expected Result
 The result will be the deactivation of the projects within Snyk.
