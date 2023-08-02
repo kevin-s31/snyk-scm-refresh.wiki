@@ -41,5 +41,5 @@ Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting cha
 The result will be the deactivation of the projects within Snyk.
 
 ## Detect deleted repos 
-Today this is not supported by the snyk-api-import tool. Please refer to this [section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md#known-limitations) for more information. 
+Today this is not supported by the snyk-api-import tool. Please refer to this [section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md#known-limitations) for understanding known limitations. 
 
