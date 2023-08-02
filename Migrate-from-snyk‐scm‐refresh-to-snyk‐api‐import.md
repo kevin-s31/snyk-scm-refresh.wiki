@@ -13,7 +13,7 @@ Use Snyk-API-Import tool's `import` command following the [Kicking off an Import
 
 Alternatively, use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that do not already exist in Snyk will be imported into Snyk using this `sync` command. (Note: by default, the sync command will only detect and sync changes in manifest files supported by Snyk Opensource. To sync files for other Snyk products, specify the appropriate Snyk product using the `--snykProduct` flag). 
 
-###Expect ed Result 
+### Expected Result 
 The result will be the addition of the new manifest files within Snyk.
 
 
