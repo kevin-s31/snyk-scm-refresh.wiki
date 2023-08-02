@@ -16,7 +16,6 @@ Alternatively, use the Snyk-API-Import tool's `sync` command following the [Sync
 ### Expected Result 
 The result will be the addition of the new manifest files within Snyk.
 
-
 ## Removing Projects for manifests that no longer exist within a monitored repository
 Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). Any manifests that no longer exist will be **deactivated** in Snyk and not **deleted**. Unlike Deletion, Deactivation will ensure that the historical data for that manifest file will remain in Snyk, whereas a Deletion will lead to permanent data loss for the deleted manifest file(s). (Note: by default, the sync command will only detect and sync changes in manifest files supported by Snyk Opensource. To sync files for other Snyk products, specify the appropriate Snyk product using the `--snykProduct` flag). 
 
@@ -29,9 +28,6 @@ Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting cha
 
 ### Expected Result
 The result will be the deactivation of the projects created during initial import, but a re-import job will trigger, resulting in displaying the projects within the renamed default branch. 
-
-## Enable Snyk Code analysis for repos
-
 
 ## Detect deleted repos and log for review
 Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). The `sync` command will generate the following:
