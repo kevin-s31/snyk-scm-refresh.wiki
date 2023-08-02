@@ -40,12 +40,6 @@ Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting cha
 ### Expected Result
 The result will be the deactivation of the projects within Snyk.
 
-## Detect deleted repos and log for review
-Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting changes in monitored repos and updating Snyk projects Section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md). The `sync` command will generate the following:
+## Detect deleted repos 
+Today this is not supported by the snyk-api-import tool. Please refer to this [section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md#known-limitations) for more information. 
 
-`<snyk_public_org_id>.failed-to-sync-target.log` will contain error information when an entire target (Github repo) could not be processed, this can be because the provided token does not have access to this repo, it is archived or deleted etc.
-
-`<snyk_public_org_id>.updated-projects.log` will contain project specific information on what kind of update was performed on the project:
-* `branch` Snyk project default branch was updated
-* `deactivate` Snyk project was deactivated
-* `import` Snyk project was created from detected supported file
