@@ -40,6 +40,12 @@ Use the Snyk-API-Import tool's `sync` command following the [Sync: detecting cha
 ### Expected Result
 The result will be the deactivation of the projects within Snyk.
 
+## Handling of Large Repositories
+For sufficiently large repositories, though, Github truncates the API response. When a truncated Github response is detected, this tool will perform a shallow clone of the repository's default branch.
+
+### Expected Result
+The result will be the successful import of large repositories
+
 ## Detect deleted repos 
 Today this is not supported by the snyk-api-import tool. Please refer to this [section](https://github.com/snyk-tech-services/snyk-api-import/blob/master/docs/sync.md#known-limitations) for understanding known limitations. 
 
